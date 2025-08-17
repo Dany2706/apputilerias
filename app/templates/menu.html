@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Principal</title>
+    <style>
+        /* GENERAL */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            margin: 0;
+            color: #e5e7eb;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .main-content {
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        h2, h3 {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        /* HEADER */
+        .admin-header {
+            background-color: #374151;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #4b5563;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .admin-header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 2rem;
+            color: #e5e7eb;
+            margin: 0;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            background: #374151;
+            border-radius: 16px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            margin-bottom: 40px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-info img {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #60a5fa;
+            transition: transform 0.3s ease;
+        }
+
+        .user-info img:hover {
+            transform: scale(1.1);
+        }
+
+        .user-info h2 {
+            font-size: 1.5rem;
+            color: #e5e7eb;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        nav a, .logout-btn {
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        nav a {
+            background: #60a5fa;
+            color: #1f2937;
+            box-shadow: 0 4px 10px rgba(96, 165, 250, 0.3);
+        }
+
+        nav a:hover {
+            background: #3b82f6;
+            transform: translateY(-2px);
+        }
+
+        .logout-btn {
+            background: #f87171;
+            color: #1f2937;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(248, 113, 113, 0.3);
+        }
+
+        .logout-btn:hover {
+            background: #ef4444;
+            transform: translateY(-2px);
+        }
+
+        /* TABLE */
+        h3 {
+            font-size: 1.75rem;
+            margin-bottom: 20px;
+            color: #e5e7eb;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: #374151;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        th, td {
+            padding: 16px 20px;
+            text-align: left;
+        }
+
+        th {
+            background: #60a5fa;
+            color: #1f2937;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #4b5563;
+            transition: all 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: #4b5563;
+            transform: scale(1.01);
+        }
+
+        td a {
+            color: #60a5fa;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+
+        td a:hover {
+            background: #1e40af;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        /* FOOTER */
+        .footer {
+            background-color: #374151;
+            width: 100%;
+            padding: 15px;
+            text-align: center;
+            border-top: 1px solid #4b5563;
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.3);
+            color: #e5e7eb;
+            font-size: 0.9rem;
+            position: sticky;
+            bottom: 0;
+            z-index: 1000;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 12px;
+                margin-top: 20px;
+                width: 100%;
+            }
+
+            nav a, .logout-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            table {
+                font-size: 0.9rem;
+            }
+
+            th, td {
+                padding: 12px;
+            }
+
+            .admin-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* ANIMATIONS */
+        header, table {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-header">
+        <h1>Panel de Administración</h1>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <div class="user-info">
+                <h2>Bienvenido, {{ current_user.name }}</h2>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="{{ url_for('buscar') }}">Buscar Usuarios</a></li>
+                    <li>
+                        <form action="{{ url_for('logout') }}" method="POST" style="display:inline;">
+                            <button type="submit" class="logout-btn">Salir</button>
+                        </form>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <h3>Lista de Usuarios</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.name }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>
+                        <a href="{{ url_for('consultar') }}?user_id={{ user.id }}">Ver</a> |
+                        <a href="{{ url_for('modificar') }}?user_id={{ user.id }}">Modificar</a> |
+                        <a href="{{ url_for('eliminar') }}?user_id={{ user.id }}">Eliminar</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="footer">
+        Todos los derechos reservados &copy; 2025
+    </div>
+</body>
+</html>

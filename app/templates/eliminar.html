@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eliminar Usuario</title>
+    <style>
+        /* Estilo general */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            margin: 0;
+            color: #e5e7eb;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: #374151;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 600px;
+            animation: fadeIn 0.5s ease-in-out;
+            text-align: center;
+            margin: 20px auto;
+            flex-grow: 1;
+        }
+
+        /* Header */
+        .admin-header {
+            background-color: #374151;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #4b5563;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .admin-header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 2rem;
+            color: #e5e7eb;
+            margin: 0;
+        }
+
+        h2 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.75rem;
+            color: #e5e7eb;
+            margin-bottom: 25px;
+        }
+
+        p {
+            color: #e5e7eb;
+            font-size: 1.1rem;
+            margin: 15px 0;
+        }
+
+        strong {
+            color: #60a5fa;
+            font-weight: 600;
+        }
+
+        form {
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #f87171;
+            color: #1f2937;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(248, 113, 113, 0.3);
+        }
+
+        button:hover {
+            background-color: #ef4444;
+            transform: translateY(-2px);
+        }
+
+        a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        a:hover {
+            background: #1e40af;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #374151;
+            width: 100%;
+            padding: 15px;
+            text-align: center;
+            border-top: 1px solid #4b5563;
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.3);
+            color: #e5e7eb;
+            font-size: 0.9rem;
+            position: sticky;
+            bottom: 0;
+            z-index: 1000;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .admin-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-header">
+        <h1>Panel de Administración</h1>
+    </div>
+
+    <div class="container">
+        <h2>Eliminar Usuario</h2>
+
+        {% if usuario %}
+            <p>¿Seguro que deseas eliminar al usuario <strong>{{ usuario.name }}</strong> con correo <strong>{{ usuario.email }}</strong>?</p>
+            <form method="post" action="{{ url_for('eliminar', user_id=usuario.id) }}">
+                <button type="submit">Eliminar</button>
+            </form>
+        {% else %}
+            <p>Usuario no encontrado.</p>
+        {% endif %}
+
+        <a href="{{ url_for('menu') }}">Volver</a>
+    </div>
+
+    <div class="footer">
+        Todos los derechos reservados &copy; 2025
+    </div>
+</body>
+</html>

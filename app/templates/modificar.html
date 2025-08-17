@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modificar Usuario</title>
+    <style>
+        /* Estilo general */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            margin: 0;
+            color: #e5e7eb;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: #374151;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 600px;
+            animation: fadeIn 0.5s ease-in-out;
+            text-align: center;
+            margin: 20px auto;
+            flex-grow: 1;
+        }
+
+        /* Header */
+        .admin-header {
+            background-color: #374151;
+            width: 100%;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #4b5563;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .admin-header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 2rem;
+            color: #e5e7eb;
+            margin: 0;
+        }
+
+        h2 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1.75rem;
+            color: #e5e7eb;
+            margin-bottom: 25px;
+        }
+
+        form {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #e5e7eb;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #4b5563;
+            border-radius: 6px;
+            font-size: 16px;
+            background-color: #1f2937;
+            color: #e5e7eb;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: #60a5fa;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #60a5fa;
+            color: #1f2937;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(96, 165, 250, 0.3);
+        }
+
+        button:hover {
+            background-color: #3b82f6;
+            transform: translateY(-2px);
+        }
+
+        p {
+            color: #e5e7eb;
+            font-size: 1.1rem;
+            margin: 15px 0;
+        }
+
+        a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        a:hover {
+            background: #1e40af;
+            color: #ffffff;
+            text-decoration: none;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #374151;
+            width: 100%;
+            padding: 15px;
+            text-align: center;
+            border-top: 1px solid #4b5563;
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.3);
+            color: #e5e7eb;
+            font-size: 0.9rem;
+            position: sticky;
+            bottom: 0;
+            z-index: 1000;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            .admin-header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-header">
+        <h1>Panel de Administración</h1>
+    </div>
+
+    <div class="container">
+        <h2>Modificar Usuario</h2>
+
+        {% if usuario %}
+            <form method="post" action="{{ url_for('modificar', user_id=usuario.id) }}">
+                <label for="name">Nuevo Nombre (Opcional):</label>
+                <input type="text" name="name" id="name" placeholder="Nuevo nombre (opcional)">
+
+                <label for="new_password">Nueva Contraseña (Opcional):</label>
+                <input type="password" name="new_password" id="new_password" placeholder="Nueva contraseña (opcional)">
+
+                <button type="submit">Actualizar</button>
+            </form>
+        {% else %}
+            <p>Usuario no encontrado.</p>
+        {% endif %}
+
+        <a href="{{ url_for('menu') }}">Volver</a>
+    </div>
+
+    <div class="footer">
+        Todos los derechos reservados &copy; 2025
+    </div>
+</body>
+</html>
